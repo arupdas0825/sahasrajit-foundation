@@ -2,29 +2,108 @@
 
 > *Empowering Communities, Transforming Lives*
 
-A full-featured, production-ready NGO website built with **Vite + React**, featuring a glassmorphism design aesthetic, Firebase-powered backend, Cloudinary media storage, and a complete Admin Panel for content management — all without writing a single line of backend code.
+![Sahasrajit Foundation](./docs/screenshot.png)
 
 ---
 
-![Sahasrajit Foundation Website](./docs/screenshot.png)
+## 🌱 About This Project
+
+This is the official website of **Sahasrajit Foundation**, a grassroots NGO committed to education, healthcare, and social welfare for underprivileged communities.
+
+This is my **first full-stack web development project** — built from the ground up without prior coding experience. Every section, animation, and feature was designed and implemented step by step with the goal of giving the Foundation a professional digital presence.
+
+The website follows a **Glassmorphism / Minimalism** design aesthetic with a dark theme and golden accents — designed to feel elegant, trustworthy, and impactful.
+
+---
+
+## 🚀 Live Demo
+
+> *(Add your deployed URL here once hosted)*
+
+---
+
+## ✨ Current Features
+
+### 🏠 Homepage
+- Sticky scroll hero animation — text slides left while the field photo reveals from the right
+- Smooth entrance animations on page load
+- Stats bar showing impact numbers (Lives Impacted, Districts Covered, etc.)
+- Animated gold particle background
+
+### 📖 About Section
+- NGO purpose, founding story, vision, and mission
+- Interactive mission cards with hover effects
+
+### 💼 Work Section
+- Timeline view of all past activities and campaigns
+- Category filter tabs (Education, Healthcare, Skill Development, Environment)
+- Each work entry shows date, location, category, and impact
+
+### 📅 Events System
+- Homepage highlights — 3 past event cards + upcoming events
+- Dedicated `/events` page with full list
+- Individual event detail pages (`/events/:slug`) with full description and photo gallery
+- Lightbox photo viewer on detail pages
+- **Real-time data from Firebase Firestore**
+
+### 🖼️ Gallery Section
+- Three tabs — Past, Present, Future
+- Auto-sliding highlight strip on homepage (right to left, no cursor needed)
+- Photo grid with card hover effects
+
+### 👥 Team Section
+- Homepage shows Leadership only (President, Secretary, Treasurer)
+- Click any member → modal popup with bio and responsibilities
+- "Meet the Full Team" button → dedicated `/team` page
+- `/team` page shows all Leadership + Core Members
+
+### 💳 Donation System
+- "Donate Now" on hero → popup modal (no scrolling needed)
+- Donor name + email collection
+- UPI QR code generation for payment
+- Success confirmation screen
+
+### 📬 Contact Section
+- Email, phone, address, office hours
+- Facebook and Instagram links
+- Quick message form
+
+### 🔗 Join With Us
+- 3-step membership application modal
+- Photo upload, personal details, contact info, confirmation review
+
+### 🔐 Admin Panel (`/admin`)
+- Password protected
+- Add, edit, delete events
+- Upload multiple photos from phone or laptop (via Cloudinary)
+- Mark Upcoming events as Past with one click
+- Auto-seeds default events on first login
+- Real-time sync with Firebase
+
+### 🧭 Navigation
+- Sticky glassmorphism navbar
+- Smooth scroll for anchor links
+- React Router page navigation for Events, Team, Admin
+- Mobile hamburger menu
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
+| Category | Technology |
 |---|---|
-| **Vite + React 18** | Frontend framework |
-| **React Router DOM** | Multi-page navigation |
-| **Firebase Firestore** | Real-time database for events |
-| **Cloudinary** | Photo storage and media management |
-| **EmailJS** | Donation receipts and contact emails |
-| **qrcode.react** | UPI QR code generation for donations |
-| **Custom CSS** | Glassmorphism design system |
+| Framework | React 18 + Vite |
+| Routing | React Router DOM |
+| Database | Firebase Firestore |
+| Image Hosting | Cloudinary |
+| QR Code | qrcode.react |
+| Styling | Custom CSS (Glassmorphism variables) |
+| Fonts | Cormorant Garamond + Jost (Google Fonts) |
+| Animations | CSS keyframes + Intersection Observer API |
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```
 sahasrajit-foundation/
@@ -32,34 +111,34 @@ sahasrajit-foundation/
 │   └── favicon.svg
 ├── src/
 │   ├── assets/
-│   │   └── ngo-hero.jpg
+│   │   └── ngo-hero.jpg          ← Hero + Logo image
 │   ├── components/
-│   │   ├── Background.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── Hero.jsx
-│   │   ├── About.jsx
-│   │   ├── Work.jsx
-│   │   ├── Events.jsx
-│   │   ├── Gallery.jsx
-│   │   ├── Team.jsx
-│   │   ├── Donation.jsx
-│   │   ├── DonationModal.jsx
-│   │   ├── Contact.jsx
-│   │   ├── JoinModal.jsx
+│   │   ├── Background.jsx         ← Animated particle canvas
+│   │   ├── Navbar.jsx             ← Sticky nav with Admin + Join buttons
+│   │   ├── Hero.jsx               ← Scroll-reveal hero section
+│   │   ├── About.jsx              ← Story, Vision, Mission
+│   │   ├── Work.jsx               ← Activity timeline
+│   │   ├── Events.jsx             ← Homepage event highlights
+│   │   ├── Gallery.jsx            ← Photo gallery + auto-slide strip
+│   │   ├── Team.jsx               ← Leadership section
+│   │   ├── Donation.jsx           ← Full donation section
+│   │   ├── DonationModal.jsx      ← Popup donation flow with QR
+│   │   ├── Contact.jsx            ← Contact info + message form
+│   │   ├── JoinModal.jsx          ← 3-step membership form
 │   │   └── Footer.jsx
 │   ├── pages/
-│   │   ├── EventsPage.jsx
-│   │   ├── EventDetailPage.jsx
-│   │   ├── TeamPage.jsx
-│   │   └── AdminPage.jsx
+│   │   ├── EventsPage.jsx         ← /events — all events
+│   │   ├── EventDetailPage.jsx    ← /events/:slug — event details
+│   │   ├── TeamPage.jsx           ← /team — full team
+│   │   └── AdminPage.jsx          ← /admin — content management
 │   ├── data/
-│   │   └── content.js
-│   ├── firebase.js
+│   │   └── content.js             ← All static NGO content
+│   ├── firebase.js                ← Firebase initialization
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
-├── .env                    # Secret keys — NOT on GitHub
-├── .env.example            # Template for environment setup
+├── .env                           ← ⚠️ Secret keys (not in GitHub)
+├── .env.example                   ← Template for .env
 ├── .gitignore
 ├── index.html
 ├── vite.config.js
@@ -68,186 +147,94 @@ sahasrajit-foundation/
 
 ---
 
-## 🚀 Getting Started
+## ⚙️ Getting Started
 
-### Prerequisites
-- Node.js v18 or higher
-- npm v9 or higher
-
-### Installation
-
+### 1. Clone the repository
 ```bash
-# 1. Clone the repository
 git clone https://github.com/your-username/sahasrajit-foundation.git
-
-# 2. Navigate to project folder
 cd sahasrajit-foundation
+```
 
-# 3. Install dependencies
+### 2. Install dependencies
+```bash
 npm install
+```
 
-# 4. Set up environment variables
+### 3. Set up environment variables
+```bash
 cp .env.example .env
-# Open .env and add your own keys
+```
+Fill in your own Firebase and Cloudinary credentials in `.env`.
 
-# 5. Start development server
+### 4. Run locally
+```bash
 npm run dev
 ```
 
-Visit **http://localhost:5173** in your browser.
-
-### Build for Production
-
-```bash
-npm run build
-npm run preview
-```
+Open **http://localhost:5173** in your browser.
 
 ---
 
-## ⚙️ Environment Variables
+## 🔐 Environment Variables
 
-Create a `.env` file in the root folder:
+Create a `.env` file in the root directory:
 
 ```env
-# Firebase
 VITE_FIREBASE_API_KEY=your_key
 VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
 VITE_FIREBASE_PROJECT_ID=your_project_id
 VITE_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
-
-# Cloudinary
 VITE_CLOUDINARY_CLOUD_NAME=your_cloud_name
-VITE_CLOUDINARY_UPLOAD_PRESET=your_upload_preset
-
-# Admin
-VITE_ADMIN_PASSWORD=your_secret_password
+VITE_CLOUDINARY_UPLOAD_PRESET=your_preset_name
+VITE_ADMIN_PASSWORD=your_admin_password
 ```
 
 ---
 
-## ✅ Current Features
+## 🗺️ Future Implementation
 
-### 🏠 Homepage
-- Scroll-animated hero — text moves left, image reveals from right with soft-edge fade and golden glow border
-- Floating particle background animation
-- Live statistics bar — Lives Impacted, Districts Covered, Years of Service, Volunteers
-- Smooth glassmorphism section cards throughout
-
-### 📖 About
-- NGO purpose, founding story, vision and mission
-- Numbered interactive mission cards
-
-### 📋 Work
-- Filterable activity timeline by category
-- Categories — Education, Healthcare, Skill Development, Environment
-- Impact metric per activity
-
-### 📅 Events
-- Homepage — 3 past event highlights + upcoming events
-- **Events Page** (`/events`) — all past and upcoming events
-- **Event Detail Page** (`/events/:slug`) — full description, attendee count, photo gallery with lightbox viewer
-
-### 🖼️ Gallery
-- Three tabs — Past, Present, Upcoming
-- Auto-sliding highlight strip on homepage (continuous, cursor-free motion)
-
-### 👥 Team
-- Homepage shows leadership only — Ayan Das (President), Sumit Das (Secretary), Suvankar Das (Treasurer)
-- Click any member card to view full bio and responsibilities
-- **Team Page** (`/team`) — full leadership + core members grid
-
-### 💰 Donation
-- Hero "Donate Now" opens popup modal (no page scroll needed)
-- Name + email collection, preset or custom amount
-- Auto-generated UPI QR code
-- Payment confirmation and receipt flow
-- Full donation section also available via navbar
-
-### 📬 Contact
-- Email, phone, address, office hours
-- Facebook and Instagram links
-- Quick message form
-
-### 🤝 Join With Us
-- 3-step membership application form
-- Photo upload, personal details, confirmation review
-
-### 🔐 Admin Panel (`/admin`)
-- Password-protected dashboard
-- Add, edit, delete events from any device
-- Upload multiple photos from phone or laptop
-- Mark upcoming events as past after completion
-- Auto-seeds default events on first login
-- Real-time sync with the public website
-
-### 🔒 Security
-- All API keys in `.env` file — never committed to GitHub
-- `.gitignore` configured to protect secrets
-- Admin panel protected by environment-variable password
+- [ ] **Member Database** — Join form submissions saved to Firebase with admin approval flow
+- [ ] **Donation Records** — Every donation logged in Firebase with automatic email receipt via EmailJS
+- [ ] **Gallery Admin Panel** — Upload and manage gallery photos directly from admin dashboard
+- [ ] **Team Admin Panel** — Add/edit/remove team members with photos from admin
+- [ ] **Blog / News Section** — Post updates, press coverage, and impact stories
+- [ ] **Multi-language Support** — Bengali and English toggle
+- [ ] **Search & Filter** — Search events and work by category, year, or keyword
+- [ ] **Event Registration** — Online form for registering at upcoming events
+- [ ] **Volunteer Dashboard** — Dedicated portal for active volunteers to track activities
+- [ ] **Impact Analytics** — Visual charts showing growth in impact over the years
+- [ ] **PWA Support** — Make the website installable on mobile as a Progressive Web App
+- [ ] **Email Newsletter** — Subscriber list with periodic updates
+- [ ] **Secure Admin Auth** — Replace password login with Firebase Authentication
+- [ ] **Deployment** — Host on Vercel or Firebase Hosting with custom domain
 
 ---
 
-## 🔮 Future Implementation
+## 👤 Author
 
-### 🔑 Authentication Upgrade
-- Firebase Authentication — Google Sign-In or Email/Password
-- Role-based access — Super Admin vs Editor
+**Arup**
+— Founder & Developer, Sahasrajit Foundation Website
+— First web development project, built with dedication and purpose
 
-### 📊 Full Admin Expansion
-- Manage Work/Activity timeline from admin
-- Edit About section content — story, mission, vision
-- Manage team members — add, remove, edit with photos
-- Gallery management directly from admin panel
-
-### 💳 Payment Automation
-- Razorpay or Stripe for automatic payment verification
-- Auto-generated PDF receipts emailed to donors
-- Donation history dashboard and reports
-
-### 📧 Email Automation
-- EmailJS for contact form delivery
-- Automated welcome email for new member applications
-- Event reminder emails for registered attendees
-
-### 🗃️ Member Management
-- Firestore collection for member applications
-- Admin view to approve, reject, or manage members
-- Member profile pages
-
-### 🌍 Hosting & Deployment
-- Deploy on **Vercel** or **Netlify** (free tier)
-- Custom domain — e.g., `sahasrajitfoundation.org`
-- Environment variables set via hosting dashboard
-
-### 🌐 Bengali Language Support
-- Language toggle for local community visitors
-
-### ♿ Accessibility
-- ARIA labels, keyboard navigation, screen reader support
+> *"I built this website not just to learn to code, but to give our Foundation the voice it deserves online."*
 
 ---
 
-## 👨‍💻 About This Project
+## 🤝 Contributing
 
-> This is my first project of this kind — a complete, real-world NGO website built from scratch. The goal was to create something genuinely useful for a social organization, combining modern frontend development with practical cloud services, all without traditional server-side infrastructure.
->
-> Every design and technical decision was made with the organization's non-technical volunteers in mind — especially the Admin Panel, which allows any team member to manage content from any phone or laptop without any coding knowledge.
+This project is currently maintained by the Sahasrajit Foundation team. If you'd like to contribute or suggest improvements, feel free to open an issue or pull request.
 
 ---
 
 ## 📄 License
 
-Built exclusively for **Sahasrajit Foundation**. All rights reserved.
+This project is open source for educational purposes.
+© 2024 Sahasrajit Foundation. All rights reserved.
 
 ---
 
-## 🙏 Acknowledgements
-
-- [Firebase](https://firebase.google.com) — Realtime database
-- [Cloudinary](https://cloudinary.com) — Image hosting & management
-- [Vite](https://vitejs.dev) — Lightning-fast build tool
-- [React](https://react.dev) — UI framework
-- [Google Fonts](https://fonts.google.com) — Cormorant Garamond & Jost
+<p align="center">
+  Built with ❤️ for the communities we serve
+</p>
