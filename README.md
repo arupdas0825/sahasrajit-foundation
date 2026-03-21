@@ -17,7 +17,7 @@ The website follows a **Glassmorphism / Minimalism** design aesthetic with a dar
 
 ## 🚀 Live Demo
 
-> *(Add your deployed URL here once hosted)*
+> *(https://sahasrajit-foundation.vercel.app/)*
 
 ---
 
