@@ -2,8 +2,7 @@
 
 > *Empowering Communities, Transforming Lives*
 
-![Sahasrajit Foundation](./docs/screenshot.png)
-
+![Sahasrajit Foundation Website](./docs/screenshot.png)
 ---
 
 ## 🌱 About This Project
