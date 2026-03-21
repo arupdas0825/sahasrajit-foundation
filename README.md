@@ -150,7 +150,7 @@ sahasrajit-foundation/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/sahasrajit-foundation.git
+git clone https://github.com/arupdas0825/sahasrajit-foundation.git
 cd sahasrajit-foundation
 ```
 
