@@ -1,0 +1,44 @@
+# ============================================================
+# SAHASRAJIT FOUNDATION — .gitignore
+# ============================================================
+
+# ⚠️ IMPORTANT — Sensitive files (কখনো GitHub এ যাবে না)
+.env
+.env.local
+.env.production
+.env.development
+
+# Dependencies
+node_modules/
+node_modules
+
+# Build output
+dist/
+dist-ssr/
+
+# Vite cache
+.vite/
+vite.config.js.timestamp-*
+
+# Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local environment
+*.local
